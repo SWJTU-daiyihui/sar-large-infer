@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sar-infer"
+version = "0.1.0"
+description = "Spaceborne & microwave remote sensing Sentinel-1 SAR physical calibration (σ⁰), speckle suppression, CRS-preserving Gaussian/Hanning sliding-window GeoTIFF segmentation, GeoJSON vectorization, and edge ONNX FP16/INT8 deployment pipeline."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Yihui Dai" }
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "torch>=2.0.0",
+    "rasterio>=1.3.0",
+    "shapely>=2.0.0",
+    "pyproj>=3.5.0",
+    "tqdm>=4.65.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "matplotlib>=3.7.0",
+]
+export = [
+    "onnx>=1.15.0",
+    "onnxruntime>=1.17.0",
+]
+
+[project.scripts]
+sar-infer = "sar_infer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
